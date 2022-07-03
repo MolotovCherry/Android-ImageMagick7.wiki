@@ -1,7 +1,3 @@
-# Welcome to the wiki
-
-Check out the sidebar for articles like building
-
 # Binaries
 
 Check out the release page for the [latest built binaries](https://github.com/MolotovCherry/Android-ImageMagick7/releases). This is built using the [default configuration](https://github.com/MolotovCherry/Android-ImageMagick7/blob/master/Application.mk). If you need a special configuration (for example OpenCL), you will need to build it for yourself from source.
