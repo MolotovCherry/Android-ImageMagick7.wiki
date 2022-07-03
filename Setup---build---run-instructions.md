@@ -1,3 +1,7 @@
+# Welcome to the wiki
+
+Check out the sidebar for articles like building
+
 # Binaries
 
 Check out the release page for the [latest built binaries](https://github.com/MolotovCherry/Android-ImageMagick7/releases). This is built using the [default configuration](https://github.com/MolotovCherry/Android-ImageMagick7/blob/master/Application.mk). If you need a special configuration (for example OpenCL), you will need to build it for yourself from source.
@@ -7,3 +11,10 @@ Check out the release page for the [latest built binaries](https://github.com/Mo
 # KMagick
 
 Check out the [KMagick](https://github.com/MolotovCherry/kmagick) repo for instructions on how to use ImageMagick with Kotlin in your project (instead of the binary).
+
+# Did this library help you?
+
+[![Donate](./readme_files/donate.svg)](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=BKDN933UM444J)
+
+If you found this library useful, please consider showing appreciation and help fund it by sending a donation my way.  
+All donations help this project continue to be supported for longer and receive more frequent updates! Thanks for your support! <3
