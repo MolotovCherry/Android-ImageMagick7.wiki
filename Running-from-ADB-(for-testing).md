@@ -1,4 +1,4 @@
-Please follow the following instructions for an example on how to setup `magick` to be run on Android for testing.
+Please follow these instructions for an example on how to setup `magick` to be run on Android for testing.
 
 - Download the static zip file and extract it. You will have a folder with 3 files: `libc++_shared.so`, `libomp.so` and `magick`.
 - Use ADB to put those files in a path where files can be executed from. The home path and the sdcard **are not valid locations**. For this example, I put the three files in a folder called `magick` and then ran `adb push magick /data/local/tmp` to push the whole folder into `/data/local/tmp/magick`
