@@ -21,6 +21,7 @@
 # Building from Source
 
 - In order to understand how to build the project, please [install](https://developer.android.com/studio/projects/install-ndk) and [setup NDK](https://developer.android.com/ndk/guides) as per Google's instructions. Make sure you read how NDK works as it is important to getting your build successfully compiling. The required gradle files for building inside the [app folder](https://github.com/MolotovCherry/Android-ImageMagick7/tree/master/example-app/android/app).
+- Make sure you use ndk 23 (as that's what's currently supported by the project)
 - Edit your build configuration under [`Application.mk`](https://github.com/MolotovCherry/Android-ImageMagick7/blob/master/Application.mk) to your liking, then (next step below)
 - Use your CMD in the root and execute `build-release.bat`. Sorry, the build only currently works on Windows because I didn't have time to test the make files under Linux. Contributions are welcome.
 
