@@ -40,26 +40,12 @@ There are 2 solutions for you on Android 10+:
 
 Note: This `libmagick.so` is NOT a real shared library. It is the ELF `magick` binary with a different filename, that's all. The naming allows us to copy the binary over with the other real libs.
 
-#### Solution 2 - Use [KMagick](https://github.com/MolotovCherry/kmagick)
-Since it is a jni lib, you won't have to try executing anything, thereby bypassing all the problems. :) Also, it's easier to use and setup than a binary, although you should probably still run it in a separate thread regardless (don't block your main thread!). You can find KMagick [here](https://github.com/MolotovCherry/kmagick).
-
-#### Solution 3 - use this project to create your own JNI lib which links against/integrates with the native imagemagick lib
-Note: You should just use [kmagick](https://github.com/MolotovCherry/kmagick) instead since I already made a Kotlin library for this.
+#### Solution 2 - use this project to create your own JNI lib which links against/integrates with the native imagemagick lib
 1. [Read Oracle's documentation for how JNI works](https://docs.oracle.com/javase/8/docs/technotes/guides/jni/spec/jniTOC.html).
 2. [Read the official Android mk guide](https://developer.android.com/ndk/guides/android_mk). You can also study the make file setup I already have going. Specifically `Android.mk`, `Application.mk`, and the files under the `make` directory. After you're familiar enough with how it works, you can create your own `mk` file and integrate it into the project and tell it to build and link/integrate your own JNI lib against the real `libmagick.so` lib. You can do a static or shared library build (static meaning that there will be only 1 lib, which is yours, and all other libs like imagemagick will be inside it). Building a native imagemagick lib (shared or static) is already supported with a switch in the settings, so it will take minimal effort for you to integrate your build into it.
-3. Program all your C code / Rust code. I STRONGLY recommend using Rust as it's a better and much safer low level language compared to C. [It has JNI bindings support already](https://crates.io/crates/jni), and even [imagemagick magick wand bindings](https://crates.io/crates/magick_rust). I STRONGLY recommend you use the [imagemagick magick wand API](https://imagemagick.org/script/magick-wand.php) instead of the other ones since it's much easier to do what you want using it. In the case of Rust, you're probably better off just using `release.bat` to build the project with static libs, then add a line below that for building your rust/jni lib against the generated static lib(s). Trust me, it's not as hard as one might think it would be (you can see here that I already have a [kmagick script which links against the android lib](https://github.com/MolotovCherry/kmagick/blob/main/rust/build-android.ps1))
+3. Program all your C code / Rust code. I STRONGLY recommend using Rust as it's a better and much safer low level language compared to C. [It has JNI bindings support already](https://crates.io/crates/jni), and even [imagemagick magick wand bindings](https://crates.io/crates/magick_rust). I STRONGLY recommend you use the [imagemagick magick wand API](https://imagemagick.org/script/magick-wand.php) instead of the other ones since it's much easier to do what you want using it. In the case of Rust, you're probably better off just using `release.bat` to build the project with static libs, then add a line below that for building your rust/jni lib against the generated static lib(s).
 4. Do a bunch of Googling for any JNI, make file, imagemagick wand API, or C / Rust errors errors you encounter (as is always the case with programming!)
 5. Profit!
-
-### Kmagick? Why not Jmagick?
-
-Well, you see. The thing is that the [jmagick project](https://github.com/techblue/jmagick) hasn't been updated since 2018. Imagemagick has grown and changed so much that it's not even compatible with it anymore. Furthermore, they aren't even using the better magick wand API. Jmagick is mostly compatible with IM6, which is an older version. It's just not up to par.
-
-So... I made a completely new one called [Kmagick](https://github.com/MolotovCherry/kmagick)!! Yup, I really did make an entire ImageMagick API in Kotlin from the ground up! It's made to be compatible with the latest versions of ImageMagick, AND it uses Kotlin instead of Java! How cool is that?
-
-### I'm getting some errors about not being able to write TMP files..?
-
-Create a tmpdir in your assets folder (same level as `usr` folder), and call it `tmp` (or something similar). Point to it using the `TMPDIR` environment variable listed in the documentation.
 
 ### Why do you only support arm64-v8a?
 
