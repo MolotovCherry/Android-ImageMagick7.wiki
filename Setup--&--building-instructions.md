@@ -32,11 +32,6 @@
 
 Use `-r` for release, or `-d` for debug build. No arguments means release mode
 
-Docker image:
-https://hub.docker.com/repository/docker/cherryleafroad/imbuild
-
-The script will ask you to download or build it yourself. It may be faster for you to build the image (cause there's less to download)
-
 No Linux shell script currently exists, but there's nothing stopping you from setting it up yourself (just read the build-with-docker file).
 
 # Building with Github
